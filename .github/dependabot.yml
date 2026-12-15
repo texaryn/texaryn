@@ -36,6 +36,13 @@ updates:
       # drops 4 mandatory JSON Schema Test Suite passes in every draft.
       - dependency-name: "@hyperjump/json-schema"
         versions: ["1.18.1"]
+      # 6.x needs Vite 8; the playground builds with Vite 6.
+      - dependency-name: "@vitejs/plugin-react"
+        update-types: ["version-update:semver-major"]
+      # 4.26.0 adds 2 KB gzipped to the playground initial bundle, past its
+      # 175 KB budget.
+      - dependency-name: react-resizable-panels
+        update-types: ["version-update:semver-minor"]
 
   - package-ecosystem: github-actions
     directory: "/"
