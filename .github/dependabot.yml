@@ -32,10 +32,10 @@ updates:
       # 2.11 cannot compile Solid 2, so solid-js majors move by hand.
       - dependency-name: solid-js
         update-types: ["version-update:semver-major"]
-      # 1.18.1 fails to compile $id values that are Windows file URIs, which
-      # drops 4 mandatory JSON Schema Test Suite passes in every draft.
+      # 1.18.1 and 1.18.2 reject $id values that are file URIs, which drops 4
+      # mandatory JSON Schema Test Suite passes in every draft.
       - dependency-name: "@hyperjump/json-schema"
-        versions: ["1.18.1"]
+        versions: [">=1.18.1"]
       # 6.x needs Vite 8; the playground builds with Vite 6.
       - dependency-name: "@vitejs/plugin-react"
         update-types: ["version-update:semver-major"]

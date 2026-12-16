@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@texaryn/schema-json": "workspace:*",
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.2.0"
   },
   "scripts": {
     "build": "tsc --build"
