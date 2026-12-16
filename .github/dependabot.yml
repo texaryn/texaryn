@@ -9,12 +9,27 @@ updates:
     open-pull-requests-limit: 5
     groups:
       npm-minor-and-patch:
+        applies-to: version-updates
         patterns: ["*"]
-        # React 19.3 adds 8.6 KB gzipped to the playground initial bundle, past
-        # its 175 KB budget, so React arrives in its own pull request.
-        exclude-patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
         update-types: ["minor", "patch"]
+      npm-major:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["major"]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
     ignore:
+      # React 19.3 adds 8.6 KB gzipped to the playground initial bundle, past
+      # its 175 KB budget, so React minors move by hand.
+      - dependency-name: react
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: react-dom
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@types/react-dom"
+        update-types: ["version-update:semver-minor"]
       # @angular/compiler-cli 20 sets the @texaryn/angular peer floor and
       # rejects TypeScript 6, so TypeScript majors move by hand.
       - dependency-name: typescript
@@ -36,7 +51,7 @@ updates:
       # mandatory JSON Schema Test Suite passes in every draft.
       - dependency-name: "@hyperjump/json-schema"
         versions: [">=1.18.1"]
-      # 6.x needs Vite 8; the playground builds with Vite 6.
+      # 6.x needs Vite 8; the workspace builds with Vite 7.
       - dependency-name: "@vitejs/plugin-react"
         update-types: ["version-update:semver-major"]
       # 4.26.0 adds 2 KB gzipped to the playground initial bundle, past its
@@ -53,4 +68,8 @@ updates:
     open-pull-requests-limit: 2
     groups:
       github-actions:
+        applies-to: version-updates
+        patterns: ["*"]
+      actions-security:
+        applies-to: security-updates
         patterns: ["*"]
