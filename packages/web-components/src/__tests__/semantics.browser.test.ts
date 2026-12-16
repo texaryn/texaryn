@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { userEvent } from '@vitest/browser/context'
+import { userEvent } from 'vitest/browser'
 import { createFormRuntime, englishMessages } from '@texaryn/core'
 import type { FormRuntime, JsonPointer, SchemaEvaluationPort, SchemaProjection, UIHints } from '@texaryn/core'
 import { createDefaultRegistry, defineTexarynForm, mountErrorSummary, mountForm } from '../index.js'
