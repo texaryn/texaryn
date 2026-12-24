@@ -1,20 +1,18 @@
 # Texaryn: Product Roadmap
 
-Updated: 13 October 2026
+Updated 24 December 2026
 
 Texaryn is a framework-neutral TypeScript toolkit for schema-driven forms and standalone display documents. It turns JSON Schema into forms that can render in React, Angular, Vue, Svelte, SolidJS, or Web Components. Display documents present lists, tables, layouts, text, and actions handled by the application that uses Texaryn.
 
 ## Current status
 
-**The first stable release is published.** The stable compatibility contract covers three packages, all at 1.0.0:
+The stable compatibility contract covers three packages. Listed versions are the npm releases at the time of this review.
 
-1. [`@texaryn/core`](https://www.npmjs.com/package/@texaryn/core) provides document compilation, runtimes, and rendering infrastructure.
-2. [`@texaryn/schema-json`](https://www.npmjs.com/package/@texaryn/schema-json) evaluates and validates JSON Schema.
-3. [`@texaryn/react`](https://www.npmjs.com/package/@texaryn/react) provides React bindings, a renderer, and default widgets.
+1. [`@texaryn/core` 1.1.2](https://www.npmjs.com/package/@texaryn/core/v/1.1.2) provides document compilation, runtimes, and rendering infrastructure.
+2. [`@texaryn/schema-json` 1.0.7](https://www.npmjs.com/package/@texaryn/schema-json/v/1.0.7) evaluates and validates JSON Schema.
+3. [`@texaryn/react` 1.0.3](https://www.npmjs.com/package/@texaryn/react/v/1.0.3) provides React bindings, a renderer, and default widgets.
 
 Nine other published packages provide optional framework, UI library, schema, and collaboration integrations. Each follows its own version. Packages below 1.0.0 remain pre-stable and may introduce breaking changes in minor releases. See the [package catalog](https://texaryn.github.io/texaryn/start/choose-packages/) for live npm versions and package purposes.
-
-The stable release covers the three named package contracts. The other integrations are not part of the stable cohort.
 
 ## What is available
 
@@ -32,11 +30,25 @@ These capabilities have shipped. Compatibility follows each package's version an
 
 ## What happens next
 
-The first stable release is complete. No post-release feature milestone or delivery date is committed. Follow-up work depends on concrete integration needs, adoption feedback, and supported workload measurements.
+The [December field review](docs/field-review-2026-12.md) puts the first priority on forms that save to an API. The priorities below are proposed and have no delivery dates.
 
-Some work remains deferred until there is evidence to support it. A shared plugin API needs two independent integrations with the same unmet need. Schema projection changes need an integration that requires semantics the current boundary cannot represent. Document migration code waits until a breaking change within one document family is scheduled. Targeted diffing waits for a supported workload that exceeds its interaction latency target. No additional UI library package is scheduled.
+### 1. Close the submission loop
 
-These are conditions for reconsidering work, not promised deliverables.
+Define how a host supplies field and form errors from a rejected save. Use the existing JSON Pointer mapping, inline errors, and accessible summary. An API example should show a field error, a form-level rejection, a network failure, and a successful retry. Exercise an array reorder and an edit made while a save is pending so a delayed response cannot attach to the wrong field or overwrite a newer draft. Preserve the existing submit callback contract.
+
+### 2. Make renderer support verifiable
+
+Publish a behavior matrix for the six bindings, including native form ownership, Enter to submit, summary focus, array controls, and tested browsers. Extend the existing Chromium gate with a small Firefox and WebKit submission and keyboard smoke test. Use one conditional form in React and a pre-stable binding to prove that a host can reuse the same schema and submission flow. Give Angular users a runnable example linked from the package guide.
+
+### 3. Prove a migration and a display workflow
+
+Add a JSON Forms migration recipe covering layout, visibility and disabled rules, custom renderers, data ownership, and cases that require application code. Use the same example to surface projection limits before implementation, especially tuples, arbitrary object keys, and unresolved unions. Pair it with a runnable settings or onboarding example that saves a form and shows the result in a display document with an application-owned action. This gives adopters a full path from schema to save to display.
+
+### Evaluate with an adopter
+
+Document recipes for dependent options and multi-step forms when an adopter brings a real flow. Consider runtime changes if the recipes expose a shared need. Use the existing generation contract for a runnable model-output example before considering streaming or protocol adapters. Promote an individual binding toward 1.0 when its packaged install, documented API, and browser behavior pass a consumer check.
+
+Keep the existing decision gates. A shared plugin API needs two independent integrations with the same unmet need. Projection changes need a real schema the current boundary cannot represent. Document migration code needs a scheduled breaking change within a document family. Targeted diffing needs a measured workload over its interaction latency target. Additional widget packages and expanded visual authoring need a concrete adoption case.
 
 ## Where to start
 
