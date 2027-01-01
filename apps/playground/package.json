@@ -21,7 +21,7 @@
     "@codemirror/lint": "6.9.8",
     "@codemirror/search": "6.7.3",
     "@codemirror/state": "6.7.6",
-    "@codemirror/view": "6.44.3",
+    "@codemirror/view": "6.44.5",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
     "@lezer/common": "1.5.7",
@@ -48,12 +48,12 @@
     "react-resizable-panels": "4.24.3",
     "rxjs": "^7.8.2",
     "solid-js": "^1.9.21",
-    "svelte": "^5.60.2",
-    "vue": "^3.5.47"
+    "svelte": "^5.63.0",
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@angular/compiler-cli": "20.3.36",
-    "@babel/core": "8.1.7",
+    "@babel/core": "8.1.9",
     "@sveltejs/vite-plugin-svelte": "^6.2.4",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/react": "^16.0.0",
