@@ -75,7 +75,7 @@ jobs:
         with:
           name: coverage
           path: coverage
-      - uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+      - uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
@@ -121,7 +121,7 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/setup
       - id: changesets
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           version-script: pnpm version-packages
           pr-title: "Version Packages"
@@ -159,7 +159,7 @@ jobs:
         run: npm install --global npm@11.19.1
       - run: pnpm build
       - id: publish
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           publish-script: pnpm release
           create-github-releases: false
